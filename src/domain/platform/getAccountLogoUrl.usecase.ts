@@ -13,7 +13,11 @@ export class GetAccountLogoUrlUsecase {
   async get(
     accountHost: string,
   ): Promise<any> {
+    console.log(accountHost)
+
     const account = await this.accountsRepository.findOneBy({ host: accountHost });
+
+    console.log(account)
 
     return {
       logoUrl: account.logoUrl || "",
